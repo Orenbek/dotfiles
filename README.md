@@ -20,7 +20,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # 2. 安装 chezmoi 并一键拉取应用
 brew install chezmoi
-chezmoi init --apply <你的仓库地址>
+chezmoi init --apply https://github.com/Orenbek/dotfiles.git
 ```
 
 `chezmoi apply` 会按顺序自动完成：
