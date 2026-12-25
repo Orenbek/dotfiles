@@ -1,0 +1,6 @@
+theme = Hivacruz
+
+keybind = cmd+ctrl+r=prompt_tab_title
+keybind = cmd+ctrl+e=prompt_surface_title
+
+shell-integration-features = ssh-terminfo,ssh-env

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Brewfile hash: {{ include "Brewfile" | sha256sum }}
+set -euo pipefail
+
+if ! command -v brew >/dev/null 2>&1; then
+  echo "[dotfiles] Homebrew not found; skipping brew bundle."
+  exit 0
+fi
+
+echo "[dotfiles] Syncing Homebrew packages from Brewfile..."
+brew bundle --file="{{ .chezmoi.sourceDir }}/Brewfile"

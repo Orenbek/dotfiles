@@ -1,0 +1,9 @@
+# Global gitignore — 所有仓库自动忽略，无需污染项目 .gitignore
+.worktree/
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*.swo
+.vscode/
+.idea/

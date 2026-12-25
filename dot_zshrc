@@ -1,0 +1,70 @@
+# ==============================================================================
+# ~/.zshrc — 极速纯净 Zsh (~30ms 启动，零框架)
+# ==============================================================================
+typeset -U path PATH fpath
+
+# --- History & basic options ---
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt AUTO_CD INTERACTIVE_COMMENTS
+setopt EXTENDED_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE SHARE_HISTORY
+
+# --- Keybindings (Emacs mode, Option/Command jumps, Up/Down prefix history) ---
+bindkey -e
+WORDCHARS=${WORDCHARS//\/}
+bindkey '^[[1;3D' backward-word
+bindkey '^[[1;3C' forward-word
+bindkey '^[b'     backward-word
+bindkey '^[f'     forward-word
+bindkey '^[[H'    beginning-of-line
+bindkey '^[OH'    beginning-of-line
+bindkey '^[[F'    end-of-line
+bindkey '^[OF'    end-of-line
+bindkey '^[[3~'   delete-char
+
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[OA' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+bindkey '^[OB' down-line-or-beginning-search
+
+# --- Minimal prompt (robbyrussell-style: arrow + dir + git branch) ---
+setopt PROMPT_SUBST
+_prompt_git_branch() {
+  local branch
+  branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null) || return
+  echo " %F{blue}git:(%F{red}${branch}%F{blue})%f"
+}
+PROMPT='%(?.%F{green}➜.%F{red}➜)%f %F{cyan}%1~%f$(_prompt_git_branch) '
+
+# --- Native zsh completions (cached for 24h via compinit -C) ---
+[[ -d "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions" ]] && fpath=("${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions" $fpath)
+[[ -d "$HOME/.bun" ]] && fpath=("$HOME/.bun" $fpath)
+[[ -d "/opt/homebrew/share/zsh/site-functions" ]] && fpath=("/opt/homebrew/share/zsh/site-functions" $fpath)
+
+autoload -Uz compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'
+() {
+  local dump="$HOME/.zcompdump"
+  local -a fresh=( "$dump"(Nmh-24) )
+  if (( ${#fresh} )); then
+    compinit -C -d "$dump"
+  else
+    compinit -u -d "$dump"
+  fi
+}
+
+# --- Tools & helpers ---
+[[ -d "/Applications/cmux.app/Contents/Resources/bin" ]] && path=("/Applications/cmux.app/Contents/Resources/bin" $path)
+[[ -d "$HOME/.terraform.d/plugin-cache" ]] || mkdir -p "$HOME/.terraform.d/plugin-cache"
+export TF_PLUGIN_CACHE_DIR="$HOME/.terraform.d/plugin-cache"
+
+# Worktree helper (`wt new|ls|cd|rm`)
+[[ -f "$HOME/.config/zsh/wt.zsh" ]] && source "$HOME/.config/zsh/wt.zsh"
+
+# Machine-local / work-specific overrides (never committed to dotfiles)
+[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"

@@ -1,0 +1,30 @@
+# ==============================================================================
+# ~/.zshenv — 非交互 shell 与 AI Agent 子进程也会加载，保持极速、无输出
+# ==============================================================================
+typeset -U path PATH
+
+# Language toolchains (proto shim-first: ensures AI agents always resolve exact versions)
+export PROTO_HOME="$HOME/.proto"
+export PNPM_HOME="$HOME/Library/pnpm"
+export BUN_INSTALL="$HOME/.bun"
+
+path=(
+  "$HOME/.local/bin"
+  "$PROTO_HOME/shims"
+  "$PROTO_HOME/bin"
+  "$PNPM_HOME/bin"
+  "$BUN_INSTALL/bin"
+  "$HOME/.cargo/bin"
+  $path
+)
+export PATH
+
+# Avoid interactive pagers blocking non-TTY / AI agent commands
+if [[ ! -t 1 ]]; then
+  export PAGER=cat
+  export GIT_PAGER=cat
+fi
+
+# Rust crates mirror (optional; override in ~/.zshrc.local if needed)
+export RUSTUP_DIST_SERVER="https://rsproxy.cn"
+export RUSTUP_UPDATE_ROOT="https://rsproxy.cn/rustup"
