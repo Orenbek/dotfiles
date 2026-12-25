@@ -7,7 +7,7 @@
 | 层级 | 负责人 | 原则 |
 | --- | --- | --- |
 | **系统层** | `chezmoi` + `Brewfile` + `macos-defaults.sh` | 声明式、可审计、换机 1 条命令还原 |
-| **终端层** | Ghostty + 30ms 纯 Zsh + `wt` | 无框架噪音、非交互 shell 友好、秒开隔离 worktree |
+| **终端层** | Rex（内置 libghostty）+ 30ms 纯 Zsh + `wt` | 无框架噪音、非交互 shell 友好、秒开隔离 worktree |
 | **研发层** | `proto`（语言工具链）+ `moon`（任务 / monorepo） | 单一职责，按目录自动路由版本，AI Agent 子 shell 零配置命中 |
 
 ## 新机一键初始化（抹盘重装后）
