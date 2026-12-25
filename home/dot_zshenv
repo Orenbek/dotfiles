@@ -6,14 +6,12 @@ typeset -U path PATH
 # Language toolchains (proto shim-first: ensures AI agents always resolve exact versions)
 export PROTO_HOME="$HOME/.proto"
 export PNPM_HOME="$HOME/Library/pnpm"
-export BUN_INSTALL="$HOME/.bun"
 
 path=(
   "$HOME/.local/bin"
   "$PROTO_HOME/shims"
   "$PROTO_HOME/bin"
   "$PNPM_HOME/bin"
-  "$BUN_INSTALL/bin"
   "$HOME/.cargo/bin"
   $path
 )
