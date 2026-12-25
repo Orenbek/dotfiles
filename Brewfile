@@ -20,13 +20,3 @@ brew "eza"
 # --- Dev GUI (终端直接使用 Rex，内置 libghostty，无需再装 Ghostty / herdr) ---
 cask "zed"
 cask "orbstack"           # 替代 Docker Desktop（轻量、快、省内存）
-
-# --- Productivity & System Utilities (按需增删) ---
-cask "alfred"             # 或换成 raycast
-cask "karabiner-elements"
-cask "rectangle-pro"      # 或换成 aerospace（纯键盘平铺）
-cask "snipaste"
-cask "stats"
-cask "localsend"
-cask "sequel-ace"
-cask "background-music"
