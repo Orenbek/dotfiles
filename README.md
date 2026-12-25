@@ -31,7 +31,7 @@ chezmoi init --apply <你的仓库地址>
 
 ## 日常维护
 
-- **增删软件**：编辑 `Brewfile`，然后 `chezmoi apply`（想强制清理不在清单里的软件：`brew bundle cleanup --file="$(chezmoi source-path)/Brewfile" --force`）
+- **增删软件**：编辑 `Brewfile`，然后 `chezmoi apply`（想强制清理不在清单里的软件：`brew bundle cleanup --file="$(chezmoi source-path)/../Brewfile" --force`）
 - **本机/工作私有配置**：放在 `~/.zshrc.local`（不入库，自动被 `~/.zshrc` 加载）
 - **隔离开发副本**：
   - `wt new <name>` — 在当前仓库 `.worktree/<name>` 建新分支/worktree、同步 `.env*` 并自动 `cd` 进入

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Brewfile hash: {{ include "Brewfile" | sha256sum }}
+# Brewfile hash: {{ include (joinPath .chezmoi.workingTree "Brewfile") | sha256sum }}
 set -euo pipefail
 
 if ! command -v brew >/dev/null 2>&1; then
@@ -8,4 +8,4 @@ if ! command -v brew >/dev/null 2>&1; then
 fi
 
 echo "[dotfiles] Syncing Homebrew packages from Brewfile..."
-brew bundle --file="{{ .chezmoi.sourceDir }}/Brewfile"
+brew bundle --file="{{ joinPath .chezmoi.workingTree "Brewfile" }}"
