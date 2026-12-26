@@ -24,7 +24,7 @@ chezmoi init --apply https://github.com/Orenbek/dotfiles.git
 ```
 
 `chezmoi apply` 会按顺序自动完成：
-1. 渲染所有 dotfiles（`~/.zshrc`、`~/.zshenv`、`~/.gitconfig`、Ghostty、`.prototools` 等）
+1. 渲染所有 dotfiles（`~/.zshrc`、`~/.zshenv`、`~/.gitconfig`、`wt.zsh`、`.prototools` 等）
 2. 当 `Brewfile` 变动时，自动执行 `brew bundle`
 3. 当系统设置脚本变动时，自动应用 macOS 手感调教（键盘、动画、Dock、Finder）
 4. 当 `.prototools` 变动时，自动安装/同步 `proto` 管理的语言工具链
