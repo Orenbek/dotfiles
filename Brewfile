@@ -18,6 +18,7 @@ brew "bat"
 brew "eza"
 brew "ffmpeg"
 
-# --- Dev GUI (终端直接使用 Rex，内置 libghostty，无需再装 Ghostty / herdr) ---
+# --- Dev GUI (终端使用 Rex，内置 libghostty，无需再装 Ghostty / tmux) ---
+cask "rex-app"
 cask "zed"
 cask "orbstack"           # 替代 Docker Desktop（轻量、快、省内存）
