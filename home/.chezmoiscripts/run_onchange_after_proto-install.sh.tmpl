@@ -11,4 +11,4 @@ if ! command -v proto >/dev/null 2>&1; then
 fi
 
 echo "[dotfiles] Syncing proto toolchains from ~/.proto/.prototools..."
-proto install
+proto install --config-mode global
