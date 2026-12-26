@@ -11,7 +11,7 @@ path=(
   "$HOME/.local/bin"
   "$PROTO_HOME/shims"
   "$PROTO_HOME/bin"
-  "$PNPM_HOME/bin"
+  "$PNPM_HOME"
   "$HOME/.cargo/bin"
   $path
 )

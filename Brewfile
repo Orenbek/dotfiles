@@ -16,6 +16,7 @@ brew "fzf"
 brew "git-delta"
 brew "bat"
 brew "eza"
+brew "ffmpeg"
 
 # --- Dev GUI (终端直接使用 Rex，内置 libghostty，无需再装 Ghostty / herdr) ---
 cask "zed"

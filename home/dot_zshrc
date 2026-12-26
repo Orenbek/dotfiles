@@ -64,5 +64,17 @@ export TF_PLUGIN_CACHE_DIR="$HOME/.terraform.d/plugin-cache"
 # Worktree helper (`wt new|ls|cd|rm`)
 [[ -f "$HOME/.config/zsh/wt.zsh" ]] && source "$HOME/.config/zsh/wt.zsh"
 
+# Antigravity CLI: default to yolo mode while passing subcommands through
+agy() {
+  case "${1:-}" in
+    acp|agent|agents|agentview|changelog|conversations|help|install|login|logout|mcp|mic-serve|models|plugin|plugins|remote-control|server|update|usage|--help|-h|--version|-v)
+      command agy "$@"
+      ;;
+    *)
+      command agy --dangerously-skip-permissions "$@"
+      ;;
+  esac
+}
+
 # Machine-local / work-specific overrides (never committed to dotfiles)
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
